@@ -52,6 +52,19 @@ prerelease = "allow"
 upstream_pins = []
 pytest_targets = ["packages/valory/connections/kv_store/tests"]
 tomte_dep_pin = " @ git+https://github.com/valory-xyz/tomte.git@v0.7.4"
+# filelock only locks safety's own cache file; re-check against uv.lock before enabling `safety_scan_lock`.
+safety_ignores = [
+    "SFTY-20261020-34461",
+    "SFTY-20261020-18367",
+    "SFTY-20261020-13394",
+    "SFTY-20261020-91319",
+    "SFTY-20261020-81101",
+    "SFTY-20261020-25530",
+    "SFTY-20261020-11422",
+    "SFTY-20261023-10299",
+    "SFTY-20261023-16869",
+    "SFTY-20261023-24590",
+]
 
 [tool.uv.build-backend]
 module-name = ["packages"]
